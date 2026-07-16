@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>URL 가디언 - 피싱/악성 URL 탐지기</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">HS4A 해커톤 · 첨단 기술 안보</div>
+      <h1>🛡️ URL 가디언</h1>
+      <p class="tagline">휴리스틱 기반 실시간 피싱·악성 URL 위험도 탐지 서비스</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="scan-card">
+      <label for="url-input">검사할 URL을 입력하세요</label>
+      <div class="input-row">
+        <input id="url-input" type="text" placeholder="예: http://naver-security-check.tk/login" />
+        <button id="scan-btn">검사하기</button>
+      </div>
+      <div class="examples">
+        <span>빠른 테스트:</span>
+        <button class="chip" data-url="https://www.google.com">google.com</button>
+        <button class="chip danger-chip" data-url="http://192.168.1.1@secure-nave-r.tk/login.verify">의심 URL 예시</button>
+        <button class="chip danger-chip" data-url="https://bit.ly/3xK9pLz-account-update">단축 URL 예시</button>
+      </div>
+    </section>
+
+    <section id="result" class="result-card hidden">
+      <div class="result-top">
+        <div id="risk-ring" class="risk-ring">
+          <span id="risk-score">0</span>
+        </div>
+        <div class="result-summary">
+          <h2 id="risk-label">-</h2>
+          <p id="risk-desc">-</p>
+        </div>
+      </div>
+      <h3>세부 분석 항목</h3>
+      <ul id="reason-list" class="reason-list"></ul>
+    </section>
+
+    <section class="about">
+      <h3>이 프로젝트는 왜 필요한가요?</h3>
+      <p>
+        딥페이크·생성형 AI 기술의 발달로 피싱 사이트 제작이 갈수록 정교해지고 있습니다.
+        본 프로젝트는 도메인 구조, TLD, URL 길이, 특수문자 사용 등
+        <b>첨단 사이버 공격에 대응하기 위한 경량 휴리스틱 엔진</b>을 통해
+        누구나 브라우저만으로 URL의 위험도를 즉시 점검할 수 있도록 설계되었습니다.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>HS4A 해커톤 제출작 · 첨단 기술 안보(사이버 보안) 트랙</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
