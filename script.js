@@ -29,8 +29,10 @@ function analyzeUrl(raw) {
   let score = 0;
   let parsed;
 
+  const hasProtocol = /^https?:\/\//i.test(raw.trim());
+
   try {
-    parsed = new URL(raw.match(/^https?:\/\//) ? raw : `http://${raw}`);
+    parsed = new URL(hasProtocol ? raw : `http://${raw}`);
   } catch (e) {
     return {
       score: 100,
@@ -41,12 +43,17 @@ function analyzeUrl(raw) {
   const host = parsed.hostname.toLowerCase();
   const full = raw.toLowerCase();
 
-  // 1. HTTPS 여부
+  // 1. HTTPS 여부 (프로토콜을 명시하지 않은 입력은 판단 불가로 별도 처리)
   if (parsed.protocol === "https:") {
     checks.push({ level: "ok", text: "HTTPS 프로토콜을 사용합니다." });
-  } else {
+  } else if (hasProtocol) {
     score += 15;
     checks.push({ level: "warn", text: "HTTPS를 사용하지 않아 데이터가 암호화되지 않습니다." });
+  } else {
+    checks.push({
+      level: "info",
+      text: "프로토콜이 입력되지 않아 HTTPS 사용 여부를 확인할 수 없습니다. (예: https://... 형태로 입력)",
+    });
   }
 
   // 2. IP 주소 직접 사용
@@ -108,8 +115,9 @@ function analyzeUrl(raw) {
   const hostCore = host.replace(/^www\./, "").split(".")[0];
   for (const brand of POPULAR_BRANDS) {
     if (hostCore === brand) continue;
+    if (hostCore.length < 3) continue; // 너무 짧은 문자열은 오탐 위험이 커서 제외
     const dist = levenshtein(hostCore, brand);
-    if (dist > 0 && dist <= 2 && hostCore.length >= brand.length - 2) {
+    if (dist > 0 && dist <= 2 && Math.abs(hostCore.length - brand.length) <= 2) {
       score += 25;
       checks.push({
         level: "bad",
@@ -162,7 +170,7 @@ function renderResult(url) {
   checks.forEach((c) => {
     const li = document.createElement("li");
     li.className = `flag-${c.level}`;
-    const icon = c.level === "bad" ? "🔴" : c.level === "warn" ? "🟡" : "🟢";
+    const icon = c.level === "bad" ? "🔴" : c.level === "warn" ? "🟡" : c.level === "info" ? "🔵" : "🟢";
     li.textContent = `${icon} ${c.text}`;
     listEl.appendChild(li);
   });
